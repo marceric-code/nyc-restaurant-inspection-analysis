@@ -29,7 +29,8 @@ The data comes from the NYC Open Data portal and is maintained by the NYC Depart
 Raw dataset: 296,271 rows and 27 columns
 After cleaning: 289,380 rows and 17 columns
 Unique restaurants: 27,300
-Source: data.cityofnewyork.us — DOHMH New York City Restaurant Inspection Results
+> Source:  NYC Open Data — DOHMH New York City Restaurant Inspection Results (data.cityofnewyork.us)
+
 
 
 
@@ -61,7 +62,7 @@ Restaurant closures by borough — which areas see the most forced shutdowns
 Top repeat offenders — the worst restaurants in the city by closure history
 
 
-See nyc_restaurant_queries.sql for the full code.
+See nyc_restaurant_inspections.sql for the full code.
 
 
 ## Key Findings
@@ -93,12 +94,11 @@ The Power BI dashboard spans two pages with drill through functionality connecti
 
 Page 1 — City Overview
 Includes KPI cards for total restaurants, total inspections, Grade A rate, and critical violation rate. Features an interactive NYC map with restaurant locations color coded by grade, a line chart showing score trends from 2019-2025, a donut chart for grade distribution, a bar chart for grades by borough, and a bar chart for the most common violations. A borough slicer allows filtering the entire page by borough.
-
+---![Dashboard Preview](nyc_inspection_dashboard_pg1.png)
 Page 2 — Borough Detail (Drill Through)
 Activated by right clicking any borough in the Grade A Rate by Borough chart and selecting drill through. Shows borough specific KPI cards, a full table of the worst repeat offenders in that borough sorted by times closed, and detailed violation data for that area.
 
-Show Image
-Show Image
+![Dashboard Preview](nyc_inspection_dashboard_pg2.png)
 
 
 ## Recommendations
@@ -122,10 +122,8 @@ The finding that surprised me most was the Staten Island paradox — leading in 
 ## Project Files
 | File | Description |
 |------|-------------|
-| `` | All SQL queries used in the analysis |
-| `` | Power BI dashboard export |
-| `` | Power BI dashboard export |
-| `` | Cleaned dataset used for analysis |
+| `nyc_restaurant_inspections.sql` | All SQL queries used in the analysis |
+| `nyc_inspection_dashboard_pg1.png` | Power BI dashboard export Page 1|
+| `nyc_inspection_dashboard_pg2.png` | Power BI dashboard export Page 2|
+| `restaurant_inspection_clean.rar` | Cleaned dataset used for analysis |
 
-Source: NYC Open Data — DOHMH New York City Restaurant Inspection Results (data.cityofnewyork.us)
-Built by Marc-Eric Daguerre — QUERY • ANALYZE • VISUALIZE • INSIGHT
