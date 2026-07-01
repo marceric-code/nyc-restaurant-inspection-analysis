@@ -116,8 +116,7 @@ Temperature control violations — Cold TCS food held above 41°F and Hot TCS fo
 ## What I Learned
 
 Working with 289,000 rows of real government data is a completely different experience from working with clean academic datasets. The encoding errors, placeholder dates, invalid borough codes, and inconsistent formatting all required careful investigation before a single query could be written. The most important lesson was to never trust data at face value — the 01/01/1900 dates, the borough coded as 0, and the scores above 200 all would have produced misleading results if left unchecked.
-
-The finding that surprised me most was the Staten Island paradox — leading in Grade A rate while simultaneously having the highest critical violation rate. That's the kind of nuance that only emerges when you look at multiple metrics together rather than relying on a single number. It's a reminder that good analysis asks follow up questions rather than stopping at the first interesting finding.
+The finding that surprised me most was the Staten Island paradox — leading in Grade A rate while simultaneously having the highest critical violation rate.
 
 ## Project Files
 | File | Description |
