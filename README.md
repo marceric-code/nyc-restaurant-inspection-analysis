@@ -4,7 +4,7 @@
 
 ## Overview
 
-Every restaurant in New York City gets a letter grade posted in their window — A, B, or C — based on inspections conducted by the NYC Department of Health and Mental Hygiene. Most people walk past those signs every day without thinking twice about what goes into earning them. This project digs into 289,000+ real inspection records to find out which boroughs, cuisines, and restaurants are really performing and which ones should make you think twice before ordering.
+Every restaurant in New York City gets a letter grade posted in their window — A, B, or C based on inspections conducted by the NYC Department of Health and Mental Hygiene. Most people walk past those signs every day without thinking twice about what goes into earning them. This project digs into 289,000+ real inspection records to find out which boroughs, cuisines, and restaurants are really performing and which ones should make you think twice before ordering.
 
 
 ## Why This Project
@@ -36,16 +36,16 @@ Unique restaurants: 27,300
 
 ## Data Cleaning
 
-Columns removed: 10 columns were dropped including weight, phone, record date, community board, council district, census tract, BIN, BBL, NTA, and location — none of these added analytical value
+Columns removed: 10 columns were dropped including weight, phone, record date, community board, council district, census tract, BIN, BBL, NTA, and location. None of these added analytical value.
 
 Rows removed:
 
 367 rows where borough was coded as 0 — invalid location data
 Rows with blank restaurant names, zip codes, cuisine descriptions, and inspection types
 Rows with placeholder inspection dates of 01/01/1900 — these represent restaurants not yet inspected
-Dataset filtered to 2019 onwards for relevance
+Dataset filtered to 2019 onwards for relevance.
 
-Left intentionally blank: Grade, score, violation code, violation description, latitude and longitude — blanks in these columns are meaningful. Not every inspection results in a grade or a violation, and that tells its own story.
+Left intentionally blank: Grade, score, violation code, violation description, latitude and longitude. Not every inspection results in a grade or a violation, and that tells its own story.
 
 ## SQL Analysis
 
@@ -68,24 +68,24 @@ See nyc_restaurant_inspections.sql for the full code.
 ## Key Findings
 
 Overall Performance
-About 75.59% of NYC restaurants hold a Grade A — which sounds impressive until you look at what's happening beneath the surface. The remaining 24% represent thousands of restaurants with active food safety concerns across the city.
+About 75.59% of NYC restaurants hold a Grade A which sounds impressive until you look at what's happening beneath the surface. The remaining 24% represent thousands of restaurants with active food safety concerns across the city.
 
 Borough Story — It's More Complicated Than It Looks
-Staten Island led all boroughs in Grade A rate at 79.13% while Queens came in last at 71.34%. But when you add critical violation rates into the picture things get interesting — Staten Island also had the highest critical violation rate at 56.54%. This suggests Staten Island restaurants get cited for more serious violations during inspections but are better at fixing them before re-inspection. Manhattan showed the most consistent performance — second highest Grade A rate and the lowest critical violation rate across all five boroughs.
+Staten Island led all boroughs in Grade A rate at 79.13% while Queens came in last at 71.34%. But when you add critical violation rates into the picture things get interesting. Staten Island also had the highest critical violation rate at 56.54%. This suggests Staten Island restaurants get cited for more serious violations during inspections but are better at fixing them before re-inspection. Manhattan showed the most consistent performance with the second highest Grade A rate and the lowest critical violation rate across all five boroughs.
 
-When looking at critical violation rates alone, Queens and Manhattan were nearly identical at 54.52% and 53.37% respectively — a difference of just 1.15 percentage points. This is a good reminder that one metric alone never tells the full story.
+When looking at critical violation rates alone, Queens and Manhattan were nearly identical at 54.52% and 53.37% respectively. This is a good reminder that one metric alone never tells the full story.
 
 ## The Pizza Surprise
 Pizza ranked 27th out of all cuisine types by Grade A rate — surprising for one of NYC's most iconic foods. Donut shops led the rankings at 95.81%, likely reflecting the standardized operations of chain establishments like Dunkin. Cuisines with more complex cooking methods and higher volume operations tend to struggle more with consistent food safety standards.
 
 ## COVID's Unexpected Impact on Food Safety
-2022 was actually the best year for NYC restaurant inspection scores — average score of 20.81, the lowest in the dataset (remember lower is better). Restaurants coming out of COVID were under intense scrutiny and fighting to stay open, which drove standards up significantly. Since then scores have worsened every year, reaching 26.47 in 2025 — suggesting post-pandemic vigilance is fading.
+2022 was actually the best year for NYC restaurant inspection scores with an average score of 20.81, the lowest in the dataset (remember lower is better). Restaurants coming out of COVID were under intense scrutiny and fighting to stay open, which drove standards up significantly. Since then scores have worsened every year, reaching 26.47 in 2025. THis suggests that post-pandemic vigilance is fading.
 
 ## The Most Common Violations
-10 out of the top 15 most cited violations were flagged as 100% critical — meaning the majority of common violations in NYC restaurants represent genuine health risks, not just paperwork issues. The top violation — non-food contact surfaces made of unacceptable material — appeared 39,629 times but carried no critical designation. The most dangerous violations included improper food temperature control, evidence of mice, and unsanitized food contact surfaces — all cited thousands of times and all 100% critical every time.
+10 out of the top 15 most cited violations were flagged as 100% critical, meaning the majority of common violations in NYC restaurants represent genuine health risks, not just paperwork issues. The top violation was non-food contact surfaces made of unacceptable material which appeared 39,629 times but carried no critical designation. The most dangerous violations included improper food temperature control, evidence of mice, and unsanitized food contact surfaces which were all cited thousands of times and all 100% critical every time.
 
 ## The Worst Offenders
-MEEM SPICY GROCERY AND DELI on East 28th Street in Manhattan was closed 40 times across 89 inspections — nearly every other visit resulted in a forced closure. Its average inspection score was 73.74, nearly three times the citywide average. Most troubling is that it and many other repeat offenders are still operating under pending grades. Manhattan accounted for 8 of the top 10 worst repeat offenders, largely due to the sheer density of restaurants in the borough.
+MEEM SPICY GROCERY AND DELI on East 28th Street in Manhattan was closed 40 times across 89 inspections. Nearly every other visit resulted in a forced closure. Its average inspection score was 73.74, nearly three times the citywide average. Most troubling is that it and many other repeat offenders are still operating under pending grades. Manhattan accounted for 8 of the top 10 worst repeat offenders, largely due to the sheer density of restaurants in the borough.
 
 
 ## Dashboard
@@ -115,8 +115,8 @@ Temperature control violations — Cold TCS food held above 41°F and Hot TCS fo
 
 ## What I Learned
 
-Working with 289,000 rows of real government data is a completely different experience from working with clean academic datasets. The encoding errors, placeholder dates, invalid borough codes, and inconsistent formatting all required careful investigation before a single query could be written. The most important lesson was to never trust data at face value — the 01/01/1900 dates, the borough coded as 0, and the scores above 200 all would have produced misleading results if left unchecked.
-The finding that surprised me most was the Staten Island paradox — leading in Grade A rate while simultaneously having the highest critical violation rate.
+Working with 289,000 rows of real government data is a completely different experience from working with clean academic datasets. The encoding errors, placeholder dates, invalid borough codes, and inconsistent formatting all required careful investigation before a single query could be written. The most important lesson was to never trust data at face value. The 01/01/1900 dates, the borough coded as 0, and the scores above 200 all would have produced misleading results if left unchecked.
+The finding that surprised me most was the Staten Island paradox where they lead in Grade A rate while simultaneously having the highest critical violation rate.
 
 ## Project Files
 | File | Description |
